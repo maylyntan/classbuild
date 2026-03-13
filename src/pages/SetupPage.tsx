@@ -64,7 +64,7 @@ export function SetupPage() {
       <div className="text-center mb-8">
         <h1 className="text-3xl font-bold mb-2">Course Setup</h1>
         <p className="text-text-secondary">
-          Tell us about the course you want to build. ClassBuild will handle the rest.
+          Tell us about the course you want to build. The AI will handle the rest.
         </p>
       </div>
 
@@ -159,7 +159,7 @@ export function SetupPage() {
               <span className="text-text-muted shrink-0">Services:</span>
               <span className="text-text-secondary flex items-center gap-1.5 flex-wrap">
                 <span className={claudeKeyValid === true ? 'text-emerald-400' : claudeApiKey ? 'text-amber-400' : 'text-text-muted'}>
-                  OpenAI {useServerOpenAi ? 'Server' : (claudeKeyValid === true ? 'OK' : claudeApiKey ? 'Pending' : 'Missing')}
+                  {useServerOpenAi ? 'OpenAI Server' : 'Anthropic'}
                 </span>
                 {' · '}
                 <span className={elevenLabsKeyValid === true ? 'text-emerald-400' : elevenLabsApiKey ? 'text-amber-400' : 'text-text-muted'}>
@@ -175,11 +175,11 @@ export function SetupPage() {
 
           {!useServerOpenAi && claudeKeyValid === false && (
             <div className="mb-4 p-3 rounded-lg bg-error/10 border border-error/20 text-error text-sm">
-              Your OpenAI connection didn't work. Check that you copied the full key from{' '}
-              <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer" className="underline hover:text-error/80">
-                platform.openai.com
-              </a>{' '}
-              and that your account has API billing enabled.
+              Your Claude connection didn't work. Check that you copied the full key from{' '}
+              <span className="underline hover:text-error/80">
+                Anthropic Console
+              </span>{' '}
+              and that your account has API credits.
             </div>
           )}
 
@@ -198,9 +198,9 @@ export function SetupPage() {
 
           {!canProceed && (
             <p className="text-xs text-text-muted text-center mt-3">
-              {!hasTopic && !hasApiKey ? 'Enter a course topic and add your OpenAI API key to continue' :
-               !hasTopic ? (setup.topic.trim().length === 0 ? 'Enter a course topic to continue' : 'Please provide a more detailed topic description') :
-               (useServerOpenAi ? 'Server-managed OpenAI key is enabled' : 'Add your OpenAI API key to continue')}
+              {!hasTopic && !hasApiKey ? 'Enter a course topic and add your Anthropic API key to continue' :
+                !hasTopic ? (setup.topic.trim().length === 0 ? 'Enter a course topic to continue' : 'Please provide a more detailed topic description') :
+                  'Add your Anthropic API key to continue'}
             </p>
           )}
         </motion.div>
@@ -208,5 +208,8 @@ export function SetupPage() {
     </motion.div>
   );
 }
+
+
+
 
 

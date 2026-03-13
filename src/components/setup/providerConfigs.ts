@@ -24,24 +24,24 @@ export const GEMINI_COST_NOTE =
 
 export const CLAUDE_CONFIG: ProviderConfig = {
   id: 'claude',
-  heading: 'Connect to OpenAI',
-  connectedHeading: 'Connected to OpenAI',
+  heading: 'Connect to Anthropic Claude',
+  connectedHeading: 'Connected to Anthropic Claude',
   tagline:
-    'OpenAI writes your course content, quizzes, and activities. This connection is required.',
+    'The AI writes your course content, quizzes, and activities. This connection is required.',
   required: true,
   costNote: CLAUDE_COST_NOTE,
-  deepLink: 'https://platform.openai.com/api-keys',
-  deepLinkLabel: 'Open OpenAI Dashboard',
+  deepLink: 'https://console.anthropic.com/settings/keys',
+  deepLinkLabel: 'Open Anthropic Console',
   steps: [
-    { text: 'Create an account at platform.openai.com' },
-    { text: 'Add billing credit in the OpenAI dashboard' },
-    { text: 'Create an API key and paste it below' },
+    { text: 'Create or sign in to your Anthropic account' },
+    { text: 'Add API credits in Anthropic Console (Billing)' },
+    { text: 'Create an Anthropic API key and paste it below' },
   ],
   placeholder: 'sk-...',
   warnings: [
     {
       type: 'alert',
-      text: 'A ChatGPT subscription is not the same as API access. Enable billing in the OpenAI API dashboard.',
+      text: 'A consumer subscription is not the same as API access. You need API credits in Anthropic Console.',
     },
     {
       type: 'info',
@@ -49,7 +49,7 @@ export const CLAUDE_CONFIG: ProviderConfig = {
     },
   ],
   validationFailHint:
-    'Check that you copied the full key from platform.openai.com and that your account has API billing enabled.',
+    'Check that you copied the full key from Anthropic Console and that your account has API credits.',
 };
 
 export const ELEVENLABS_CONFIG: ProviderConfig = {
@@ -71,7 +71,7 @@ export const ELEVENLABS_CONFIG: ProviderConfig = {
   warnings: [
     {
       type: 'alert',
-      text: 'Restricted API keys won\u2019t work with ClassBuild. Toggle off "Restrict Key" in your ElevenLabs settings.',
+      text: 'Restricted API keys won\u2019t work with the application. Toggle off "Restrict Key" in your ElevenLabs settings.',
     },
   ],
   validationFailHint:
@@ -109,3 +109,7 @@ export const GEMINI_CONFIG: ProviderConfig = {
 };
 
 export const PROVIDER_CONFIGS = [CLAUDE_CONFIG, ELEVENLABS_CONFIG, GEMINI_CONFIG] as const;
+
+
+
+

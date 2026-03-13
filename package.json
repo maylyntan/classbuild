@@ -1,9 +1,9 @@
 {
-  "name": "classbuild",
+  "name": "ai-powered-course-builder",
   "private": false,
   "version": "1.0.0",
-  "description": "AI-powered course generator built on evidence-based learning science",
-  "author": "Jason Tangen",
+  "description": "AI-powered Course Builder",
+  "author": "Kaplan",
   "license": "MIT",
   "homepage": "https://classbuild.ai",
   "repository": {
@@ -15,8 +15,6 @@
     "ai",
     "course-generator",
     "learning-science",
-    "openai",
-    "llm",
     "university-course",
     "quiz-generator",
     "slide-generator",
@@ -33,6 +31,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.78.0",
     "@tailwindcss/vite": "^4.1.18",
     "docx": "^9.5.1",
     "dompurify": "^3.3.1",
